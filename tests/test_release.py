@@ -1460,5 +1460,55 @@ class SecondPatchReleaseTests(unittest.TestCase):
         self.assertEqual(1, len(manifest["pairs"]))
 
 
+class ThirdPatchReleaseTests(unittest.TestCase):
+    """v0.6.1: the first patch tag that carries 0.6.0 unchanged, by the normative record of #393.
+
+    The builder's refusals are held by CorePatchReleaseTests, whose fixture builds any patch tag;
+    these hold the prepared files of this one.
+    """
+
+    TAG = "v0.6.1"
+    RECORD = "releases/v0.6.0.normative.json"
+    IDENTITY = {"releaseVersion": "0.6.1", "tag": TAG, "specVersion": "0.6.0", "maturity": "draft",
+                "distribution": "specification-unchanged"}
+
+    def test_the_prepared_files_are_this_tags(self):
+        # The live tree holds 0.6.0's normative bytes, so it builds as v0.6.1, with no mapping.
+        BUILD_RELEASE.validate_artifacts("0.6.1", self.TAG)
+        self.assertFalse((ROOT / f"releases/{self.TAG}.json").exists())
+        self.assertEqual(self.IDENTITY, BUILD_RELEASE.release_identity(self.TAG))
+        # The next milestone number after v0.6.0's 8 and the companion releases' 12 to 14.
+        self.assertEqual({"number": 16, "title": "v0.6.1"},
+                         json.loads((ROOT / f"releases/{self.TAG}.milestone.json").read_text()))
+        self.assertEqual("# v0.6.1", (ROOT / f"releases/{self.TAG}.md").read_text().splitlines()[0])
+        paths = BUILD_RELEASE.bundle_paths(self.TAG, "HEAD")
+        notes = BUILD_RELEASE.core_release_notes_path(self.TAG).relative_to(ROOT).as_posix()
+        self.assertEqual(f"releases/{self.TAG}.md", notes)
+        for path in ("catalog", self.RECORD, notes, "spec"):
+            with self.subTest(present=path):
+                self.assertIn(path, paths)
+        for path in ("releases/v0.6.0.md", f"releases/{self.TAG}.json", "rfcs", "tools"):
+            with self.subTest(absent=path):
+                self.assertNotIn(path, paths)
+
+    def test_the_notes_state_what_a_consumer_needs(self):
+        notes = re.sub(r"\s+", " ", (ROOT / f"releases/{self.TAG}.md").read_text(encoding="utf-8"))
+        record = json.loads((ROOT / self.RECORD).read_text(encoding="utf-8"))
+        for text in ("`v0.6.1` carries Core `specVersion` `0.6.0` unchanged",
+                     "Packs keep declaring exact `specVersion` `0.6.0`.",
+                     "The tag name is not a selector.",
+                     "The builder refuses a patch tag, or a bundle, whose files differ from that record.",
+                     "Consumers pinned to `v0.6.0` need do nothing.",
+                     "**Reader compatibility:**", "**Writer compatibility:**",
+                     "**Semantic compatibility:**", "**Migration compatibility:**",
+                     "## What a pack author does", "## What is in the bundles",
+                     "## What this release does not establish",
+                     f"each of the {len(record['files'])} normative files",
+                     "`releaseVersion` `0.6.1`, tag `v0.6.1`",
+                     "`distribution` `specification-unchanged`"):
+            with self.subTest(text=text[:40]):
+                self.assertIn(text, notes)
+
+
 if __name__ == "__main__":
     unittest.main()
