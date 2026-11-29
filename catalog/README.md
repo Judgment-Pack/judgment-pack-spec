@@ -145,7 +145,7 @@ and no others:
 {
   "format": "judgment-pack-format-status/1",
   "families": {
-    "judgment-pack-core": { "draftVersion": "0.6.0", "baseline": "v0.6.0", "lastReleased": "v0.6.0" }
+    "judgment-pack-core": { "draftVersion": "0.6.0", "baseline": "v0.6.1", "lastReleased": "v0.6.1" }
   }
 }
 ```
@@ -196,7 +196,8 @@ has no catalog. An implementation of `specVersion` `0.3.0` reads the one at tag 
 carries that version unchanged, and names `v0.4.0` as the catalog it compared with. An implementation
 of `specVersion` `0.5.0` reads the one at tag `v0.5.1` or at a later patch tag, such as `v0.5.2`,
 each of which carries that version unchanged and whose bundles carry it; the `v0.5.0` bundles do
-not.
+not. The same holds for `specVersion` `0.6.0`: read the catalog at `v0.6.1` or a later patch tag,
+not at `v0.6.0`.
 
 1. For each `id` the implementation carries, find the entry with the same `id` in this catalog.
 2. A missing `id`, or the same `id` with a different `sha256`, is a **finding**. The implementation

@@ -922,6 +922,16 @@ PAGES = (
         source_ref="main",
     ),
     Page(
+        "releases/v0.6.1.md",
+        PurePosixPath("project/releases/0.6.1/index.html"),
+        "0.6.1 release notes",
+        "A release that carries specVersion 0.6.0 unchanged: RFC 0030's amendment and its delegation "
+        "cases, a dialect receipt's optional callRef, the registry and terraform-file companions' "
+        "releases, bundle contents, and what the release does not establish.",
+        "project",
+        source_ref="main",
+    ),
+    Page(
         "rfcs/0034-registry-profile.md",
         PurePosixPath("rfcs/0034-registry-profile/index.html"),
         "RFC 0034: The registry profile",
@@ -2531,6 +2541,7 @@ def build_project_index(output_root: Path) -> None:
         (
             "Release and direction",
             (
+                ("0.6.1 release", "Carries specVersion 0.6.0 unchanged: RFC 0030's amendment and cases, a receipt's optional callRef, the registry and terraform-file companions, and what consumers do (nothing).", "project/releases/0.6.1/index.html"),
                 ("0.6.0 release", "Core 0.6.0, whose rules are 0.5.0's: dialect formats 4.0.0 and 4.1.0, a paged operation source, compatibility and bundle contents.", "project/releases/0.6.0/index.html"),
                 ("0.5.2 release", "Carries specVersion 0.5.0 unchanged: the proposed annotation vocabulary 1.0.0, one key for outcome severity, and what consumers do (nothing).", "project/releases/0.5.2/index.html"),
                 ("0.5.1 release", "Carries specVersion 0.5.0 unchanged: the proposed dialect format 4.0.0, the patch-release tooling, and what consumers do (nothing).", "project/releases/0.5.1/index.html"),

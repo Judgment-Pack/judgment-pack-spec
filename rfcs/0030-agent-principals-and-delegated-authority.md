@@ -1715,12 +1715,12 @@ Core schema and no released conformance case or row. The cases it plans are stag
 corpus, and a patch release "may change documentation, tooling, companion documents and staged
 drafts". It stays `v0.6.1` on two conditions:
 - the patch needs the normative record `releases/v0.6.0.normative.json`, which the release builder
-  requires for any patch tag and which does not exist yet;
+  requires for any patch tag and which exists (#393);
 - if any other item of the release changes a Core schema or a released row, the release is `v0.7.0`
   instead.
 
 Spec #391 (action receipts: an approval citation, a dry run and a scope), designed in a gateway
-decision record of its own, folds into the same release. *Placeholder: its text follows.*
+decision record of its own, does not fold into this release: its text follows in `v0.7.0`.
 
 ## Unresolved questions
 

@@ -7,6 +7,24 @@ here.
 
 ### Added
 
+- RFC 0027 (#252), a Draft, proposes bounded optional pack-design advisories for compatible
+  agreement, scoped coverage and reachability, exception effects and unknown blocking. A closed
+  finite-domain report proposal binds exact pack/domain bytes, distinguishes proof from possibility
+  and incomplete analysis, and carries explicit resource limits and hand-written
+  positive/adversarial cases. It was proposed for specification `0.6.0` and is not released in it;
+  it changes no Core resolution or released conformance claim.
+
+## `0.6.1` — 2026-11-29
+
+A release that carries Core `specVersion` `0.6.0` unchanged, byte for byte: packs keep declaring
+`0.6.0`, the tag name is not a selector, and consumers pinned to `v0.6.0` need do nothing. It holds
+the companion work and release tooling that landed on `main` since `v0.6.0`; tags `v0.6.0`,
+`registry-v1.0.0`, `registry-v1.1.0` and `terraform-file-v1.0.0` are not changed. The
+[release notes](releases/v0.6.1.md) give its included work, what is in its bundles, and what it does
+not establish.
+
+### Added
+
 - **A receipt's `callRef`, read as no part of an acquisition** (`spec/dialect.md` §5.2, check 1;
   the reference gateway's ADR-0060, release `v0.40.0`): the per-call reference a gateway sends a
   binding whose operator set the platform's `callReference`, in the `tools/call` request's
@@ -194,12 +212,6 @@ here.
   exactly `code`, `severity` and `location`, and `base64` is RFC 4648 §4's, padded, with no bit set
   past the data (§11.3); and §11.5's kind-filtering check no longer names a contract digest the
   facts form does not carry.
-- RFC 0027 (#252), a Draft, proposes bounded optional pack-design advisories for compatible
-  agreement, scoped coverage and reachability, exception effects and unknown blocking. A closed
-  finite-domain report proposal binds exact pack/domain bytes, distinguishes proof from possibility
-  and incomplete analysis, and carries explicit resource limits and hand-written
-  positive/adversarial cases. It was proposed for specification `0.6.0` and is not released in it;
-  it changes no Core resolution or released conformance claim.
 
 ### Changed
 
