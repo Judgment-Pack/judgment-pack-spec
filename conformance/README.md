@@ -13,7 +13,11 @@ holds the 54 vectors of its companion document,
 cases of RFC 0030's amendment, in [`delegation/`](https://github.com/Judgment-Pack/judgment-pack-spec/tree/main/conformance/delegation), staged in no corpus and not served by the site. Nor are the action receipt
 vectors of the dialect companion's §10, in
 [`action-receipt/`](https://github.com/Judgment-Pack/judgment-pack-spec/tree/main/conformance/action-receipt),
-staged in no corpus and not served by the site. Nor is the dialect:
+staged in no corpus and not served by the site. Nor are the receipt-member vectors, in
+[`receipt-members/`](https://github.com/Judgment-Pack/judgment-pack-spec/tree/main/conformance/receipt-members):
+a version 3 receipt with an optional, signed member and without it, as
+[`spec/dialect.md`](../spec/dialect.md) §5.2 reads it, `callRef` first, staged in no corpus and not
+served by the site. Nor is the dialect:
 [`dialect/`](https://github.com/Judgment-Pack/judgment-pack-spec/tree/main/conformance/dialect)
 holds the reference Runner's 47 preparation vectors for its companion document,
 [`spec/dialect.md`](../spec/dialect.md), recorded under Core `0.2.0-draft`, and 46 recorded again

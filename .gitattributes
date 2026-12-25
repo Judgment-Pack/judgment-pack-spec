@@ -31,6 +31,12 @@ conformance/delegation/** export-ignore -text
 conformance/action-receipt export-ignore
 conformance/action-receipt/** export-ignore -text
 
+# The receipt-member vectors are staged, in no corpus (conformance/receipt-members/README.md), so no
+# bundle carries them. They are held to the SHA-256 digests their manifest records, and their
+# generator writes them again byte for byte, so no checkout may convert a line ending in them.
+conformance/receipt-members export-ignore
+conformance/receipt-members/** export-ignore -text
+
 # The companion document RFC 0020 proposes is normative for nothing while the RFC is a draft,
 # so no bundle carries it; acceptance removes this line, as for RFC 0018's Draft.
 spec/workflow.md export-ignore
