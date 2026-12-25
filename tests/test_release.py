@@ -1303,7 +1303,7 @@ class CorePatchReleaseTests(unittest.TestCase):
 
     def test_the_rule_does_not_reach_other_tags(self):
         # v0.6.0 carries 0.6.0, not 0.5.0, and a prerelease suffix is never stripped.
-        for tag in ("v0.6.0", "v0.6.1", "v0.5.1-rc.1", "v0.5.1-alpha.1"):
+        for tag in ("v0.6.0", "v0.6.1", "v0.6.2", "v0.5.1-rc.1", "v0.5.1-alpha.1"):
             with self.subTest(tag=tag):
                 self.assertIn("conformance specVersion", self.refused(self.fresh_case(), tag=tag))
 
@@ -1550,6 +1550,59 @@ class ThirdPatchReleaseTests(unittest.TestCase):
                      "## What this release does not establish",
                      f"each of the {len(record['files'])} normative files",
                      "`releaseVersion` `0.6.1`, tag `v0.6.1`",
+                     "`distribution` `specification-unchanged`"):
+            with self.subTest(text=text[:40]):
+                self.assertIn(text, notes)
+
+
+class FourthPatchReleaseTests(unittest.TestCase):
+    """v0.6.2: the second patch tag that carries 0.6.0 unchanged, beside the action receipt text.
+
+    The builder's refusals are held by CorePatchReleaseTests, whose fixture builds any patch tag;
+    these hold the prepared files of this one.
+    """
+
+    TAG = "v0.6.2"
+    RECORD = "releases/v0.6.0.normative.json"
+    IDENTITY = {"releaseVersion": "0.6.2", "tag": TAG, "specVersion": "0.6.0", "maturity": "draft",
+                "distribution": "specification-unchanged"}
+
+    def test_the_prepared_files_are_this_tags(self):
+        # The live tree holds 0.6.0's normative bytes, so it builds as v0.6.2, with no mapping.
+        BUILD_RELEASE.validate_artifacts("0.6.2", self.TAG)
+        self.assertFalse((ROOT / f"releases/{self.TAG}.json").exists())
+        self.assertEqual(self.IDENTITY, BUILD_RELEASE.release_identity(self.TAG))
+        # The next milestone number after v0.6.1's 16.
+        self.assertEqual({"number": 17, "title": "v0.6.2"},
+                         json.loads((ROOT / f"releases/{self.TAG}.milestone.json").read_text()))
+        self.assertEqual("# v0.6.2", (ROOT / f"releases/{self.TAG}.md").read_text().splitlines()[0])
+        paths = BUILD_RELEASE.bundle_paths(self.TAG, "HEAD")
+        notes = BUILD_RELEASE.core_release_notes_path(self.TAG).relative_to(ROOT).as_posix()
+        self.assertEqual(f"releases/{self.TAG}.md", notes)
+        for path in ("catalog", self.RECORD, notes, "spec"):
+            with self.subTest(present=path):
+                self.assertIn(path, paths)
+        for path in ("releases/v0.6.1.md", f"releases/{self.TAG}.json", "rfcs", "tools"):
+            with self.subTest(absent=path):
+                self.assertNotIn(path, paths)
+
+    def test_the_notes_state_what_a_consumer_needs(self):
+        notes = re.sub(r"\s+", " ", (ROOT / f"releases/{self.TAG}.md").read_text(encoding="utf-8"))
+        record = json.loads((ROOT / self.RECORD).read_text(encoding="utf-8"))
+        for text in ("`v0.6.2` carries Core `specVersion` `0.6.0` unchanged",
+                     "Packs keep declaring exact `specVersion` `0.6.0`.",
+                     "The tag name is not a selector.",
+                     "The builder refuses a patch tag, or a bundle, whose files differ from that record.",
+                     "Consumers pinned to `v0.6.0` or `v0.6.1` need do nothing.",
+                     "**Reader compatibility:**", "**Writer compatibility:**",
+                     "**Semantic compatibility:**", "**Migration compatibility:**",
+                     "every new member is optional",
+                     "## What a pack author does", "## What is in the bundles",
+                     "## What this release does not establish",
+                     "same vendor, not a cross-vendor claim",
+                     "Three refusals of §10 have no vector yet",
+                     f"each of the {len(record['files'])} normative files",
+                     "`releaseVersion` `0.6.2`, tag `v0.6.2`",
                      "`distribution` `specification-unchanged`"):
             with self.subTest(text=text[:40]):
                 self.assertIn(text, notes)

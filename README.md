@@ -20,7 +20,7 @@
 > unchanged, and so does [`v0.5.2`](releases/v0.5.2.md), which adds the proposed annotation
 > vocabulary `1.0.0` beside Core. [`v0.6.0`](releases/v0.6.0.md) releases `specVersion` `0.6.0`,
 > whose Core rules are `0.5.0`'s, with the dialect formats `4.0.0` and `4.1.0` beside Core. [`v0.6.1`](releases/v0.6.1.md) carries
-> `specVersion` `0.6.0` unchanged.
+> `specVersion` `0.6.0` unchanged, and so does [`v0.6.2`](releases/v0.6.2.md).
 
 ## Project ecosystem and where to contribute
 

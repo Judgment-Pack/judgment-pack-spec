@@ -852,6 +852,7 @@ class StaticSiteTests(unittest.TestCase):
             "project/releases/0.5.2/index.html": "releases/v0.5.2.md",
             "project/releases/0.6.0/index.html": "releases/v0.6.0.md",
             "project/releases/0.6.1/index.html": "releases/v0.6.1.md",
+            "project/releases/0.6.2/index.html": "releases/v0.6.2.md",
         }
         for output, source in cases.items():
             with self.subTest(output=output):
@@ -931,6 +932,19 @@ class StaticSiteTests(unittest.TestCase):
         self.assertIn("0.6.1 release", project)
         # The release re-pinned nothing, so it has no Core page of its own, and /spec/0.6.0/ stays current.
         self.assertFalse((self.output / "spec/0.6.1").exists())
+        self.assertTrue((self.output / "spec/0.6.0/index.html").is_file())
+
+    def test_the_0_6_2_release_page_says_it_carries_0_6_0_and_has_no_spec_page(self) -> None:
+        text = (self.output / "project/releases/0.6.2/index.html").read_text(encoding="utf-8")
+        for phrase in ("Consumers pinned to", "What a pack author does", "What is in the bundles",
+                       "What this release does not establish", "Included work"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, text)
+        project = (self.output / "project/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="releases/0.6.2/"', project)
+        self.assertIn("0.6.2 release", project)
+        # The release re-pinned nothing, so it has no Core page of its own, and /spec/0.6.0/ stays current.
+        self.assertFalse((self.output / "spec/0.6.2").exists())
         self.assertTrue((self.output / "spec/0.6.0/index.html").is_file())
 
     def test_the_0_4_0_release_page_says_it_carries_0_3_0(self) -> None:
