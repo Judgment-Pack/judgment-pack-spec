@@ -433,12 +433,18 @@ is never stored and never signed into a receipt.
 - **Two engines on one store** is outside the executor's ownership claim, stated in its note.
 - **What identity does not establish.** A token proves who asked. Approval of a specific action
   is not evidenced by anything here, and the receipt does not say it (Unresolved 1).
-  *Amended 2026-12-25:* an approval citation does not change this. It is the requester's claim:
-  it shows that the requester named these records before the write. It never shows that a record
-  exists, says what it is claimed to say, was made by anyone in particular, or was in force.
-  `approvalsResolved` adds only that the signing gateway found a file of each cited digest under
-  its directory for the action's scope before the write. A dry-run receipt is no action: it says
-  that a write would have passed the checks when it was asked, and nothing about a later write.
+  *Amended 2026-12-25:* an approval citation does not change this. A citation is the requester's
+  claim. It shows that the requester named these records, by kind, id and digest, before the write
+  was sent. It never shows that a record exists, says what it is claimed to say, was made by anyone
+  in particular, covered this scope or this write, or was in force when the write was sent.
+  `approvalsResolved` adds only this: before the write, the signing gateway found a regular file at
+  `<kind>/<id>` under its approval-record directory for the action's scope, its own directory for
+  an action of no scope, whose bytes hash to each cited digest. It does not say that the file is
+  there now, what the record says, or who made it. A receipt without `approvalsResolved` says
+  nothing either way. A citation's `id` is in the clear in the receipt, so a system should mint
+  opaque ones, and its `digest` is unsalted, so a record of little entropy can be guessed from it.
+  A dry-run receipt is no action: it says that a write would have passed the checks when it was
+  asked, and nothing about a later write.
 
 ## Conformance
 
@@ -460,9 +466,18 @@ record does not promote them.
 
 *Amended 2026-12-25:* the gateway's corpus holds the vectors of the new members
 (`v3-action-approvals-*`, `v3-action-scope-*`, `v3-readback-scope-*` and `dry-run/`). This
-repository stages sixteen of its own in `conformance/action-receipt/`, in no corpus and read by no
-conformance class: a valid case of each member, and a case of each refusal a verifier makes of
-them.
+repository stages twenty-seven of its own in `conformance/action-receipt/`, in no corpus and read
+by no conformance class: a valid case of each member, a read-back of the same scope as the control, and a case of each of these
+refusals: `malformed` for a citation's digest, kind or `id` out of its form, an `id` given twice, an
+entry with a fourth member, an empty list or one of nine entries, `approvalsResolved` of `false` or
+without `approvals`, `scopeSalt` without `scope`, a `scope` out of its form, a dry-run receipt held
+as a receipt, and a dry-run receipt carrying `adapter`, `scopeSalt` or an action receipt's members;
+`signature-mismatch` for a citation added after signing, an action receipt's members signed under
+the dry-run prefix, and a dry-run receipt signed under the receipt prefix; `key-mismatch` for a
+dry-run receipt whose `keyId` names another key; `seal-scope-mismatch`, twice; and
+`action-reconciliation-unresolved`. Three refusals have no vector yet: a dry-run receipt whose
+action carries `observedAt` or `delivery`, and one whose `alg` is not the pinned key's. An `id` or a
+`scope` out of its form is shown by its length alone.
 
 ## Implementation
 

@@ -17,7 +17,9 @@ staged in no corpus and not served by the site. Nor are the receipt-member vecto
 [`receipt-members/`](https://github.com/Judgment-Pack/judgment-pack-spec/tree/main/conformance/receipt-members):
 a version 3 receipt with an optional, signed member and without it, as
 [`spec/dialect.md`](../spec/dialect.md) §5.2 reads it, `callRef` first, staged in no corpus and not
-served by the site. Nor is the dialect:
+served by the site. `action-receipt/` holds the action-receipt members of dialect §10 and the
+dry-run receipt, in the forms of the gateway's corpus; `receipt-members/` holds optional members of
+the dialect receipt (`callRef`); neither holds the other's. Nor is the dialect:
 [`dialect/`](https://github.com/Judgment-Pack/judgment-pack-spec/tree/main/conformance/dialect)
 holds the reference Runner's 47 preparation vectors for its companion document,
 [`spec/dialect.md`](../spec/dialect.md), recorded under Core `0.2.0-draft`, and 46 recorded again
