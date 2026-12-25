@@ -55,6 +55,19 @@
 > (*Evidence*). One statement was checked and stands as written: the gateway has still cut no
 > release that contains version 3.
 >
+> **What changed after acceptance.** *Amended 2026-12-25*, on
+> [issue #391](https://github.com/Judgment-Pack/judgment-pack-spec/issues/391): the gateway added
+> to the action binding the requester's citations of approval records, its own mark that it
+> resolved them, an action's scope, and a dry-run receipt. They are recorded in place, each marked
+> *amended 2026-12-25*: §4, §7, *Security and privacy*, *Conformance*, *Implementation* and
+> Unresolved 1. As RFC 0000 asks of a retrospective record, each describes what exists. The gateway
+> built them in its releases `v0.39.0` (its ADR-0054) and `v0.41.0` (its ADR-0063). Each decision
+> record was accepted at review in the gateway's repository: ADR-0054 on 2026-11-22, and ADR-0063
+> on 2026-11-24, on gateway #625. Those are the gateway's reviews of its own changes, and this
+> record reviews neither. The scope note below stands: the members are the gateway's. The dialect
+> companion's §10 restates them under [RFC 0018](0018-dialect.md)'s amendment of 2026-12-25, as it
+> restates the `policy` member.
+>
 > **Scope note, load-bearing.** Nothing this RFC proposes lands in JPS Core, a profile, a
 > conformance class, or any other RFC's specification-track surface. Every part it records lives
 > in another repository of the project and is governed there: the receipt members, the citation
@@ -283,6 +296,17 @@ resolve in its own store under its own key and a record with the stated digest i
 decision-record directory; it compares nothing inside the record and reads nothing of the
 pack. A target's refusal of the write is a response like any other and is receipted.
 
+*Amended 2026-12-25:* an action receipt may also carry, under the signature, the requester's
+citations of approval records (`action.approvals`, each `{kind, id, digest}`), the gateway's mark
+that it found each cited record in its directory for the action's scope before the write
+(`action.approvalsResolved`), and the scope identifier of its write source (`scope`, with
+`scopeSalt`). A scoped action cites receipts of its own scope alone: the executor refuses any
+other citation before anything runs. The gateway also signs a **dry-run receipt**, its word that a
+write would have passed these checks, with nothing sent. It is signed under a prefix of its own and
+is in no session, and no verifier takes it for an action. The gateway's `SPEC.md` §1.2a, §1.2c
+and §6 (`/act`) are their text; the dialect companion's §10 restates them
+([`spec/dialect.md`](../spec/dialect.md)).
+
 ### 5. The join, in both directions, by a verifier that reads one record member and no more
 
 Given the store, the registry and the decision-record directory, the verifier resolves:
@@ -334,6 +358,8 @@ is never stored and never signed into a receipt.
 | Citation grammar and resolution; decision-record candidates; the join statuses | gateway | `SPEC.md` §3a, §4 steps 5–7, §1.4 |
 | The executor and its refusal ladder | gateway | `docs/design/executor.md`, `POST /act` |
 | Identity verification and its bound | gateway | `docs/design/engine-config.md` (`identity`) |
+| Approval citations, `approvalsResolved`, an action's `scope`, the dry-run receipt (*amended 2026-12-25*) | gateway | `SPEC.md` §1.2a, §1.2c, §6 (`/act`); ADR-0054, ADR-0063; `corpus/v3`, `corpus/dry-run` |
+| Their restatement and staged vectors (*amended 2026-12-25*) | specification | `spec/dialect.md` §10, under RFC 0018's amendment of 2026-12-25; `conformance/action-receipt/` |
 | `cites` on decision records; nothing written on a rehearsal | runtime | ADR-0033; `experimental evaluate --cites`, the graph surface, the MCP tool |
 | `cites` on matrix rows; the history profile that reads them | runtime | ADR-0034; `matrixVersion "3"` |
 | Worked examples | demo | `projects/enterprise-demo/DEMO.md`, Acts 7 and 8 (standing as in *Evidence*) |
@@ -407,6 +433,18 @@ is never stored and never signed into a receipt.
 - **Two engines on one store** is outside the executor's ownership claim, stated in its note.
 - **What identity does not establish.** A token proves who asked. Approval of a specific action
   is not evidenced by anything here, and the receipt does not say it (Unresolved 1).
+  *Amended 2026-12-25:* an approval citation does not change this. A citation is the requester's
+  claim. It shows that the requester named these records, by kind, id and digest, before the write
+  was sent. It never shows that a record exists, says what it is claimed to say, was made by anyone
+  in particular, covered this scope or this write, or was in force when the write was sent.
+  `approvalsResolved` adds only this: before the write, the signing gateway found a regular file at
+  `<kind>/<id>` under its approval-record directory for the action's scope, its own directory for
+  an action of no scope, whose bytes hash to each cited digest. It does not say that the file is
+  there now, what the record says, or who made it. A receipt without `approvalsResolved` says
+  nothing either way. A citation's `id` is in the clear in the receipt, so a system should mint
+  opaque ones, and its `digest` is unsalted, so a record of little entropy can be guessed from it.
+  A dry-run receipt is no action: it says that a write would have passed the checks when it was
+  asked, and nothing about a later write.
 
 ## Conformance
 
@@ -425,6 +463,21 @@ On the runtime's side the conformance is shape refusal: a citation document not 
 is refused on every surface before the project is read, as is one over the one-MiB limit, and
 a rehearsal accepts a document of the grammar and within the limit and writes no record. These are the runtime's tests, not corpus vectors, and this
 record does not promote them.
+
+*Amended 2026-12-25:* the gateway's corpus holds the vectors of the new members
+(`v3-action-approvals-*`, `v3-action-scope-*`, `v3-readback-scope-*` and `dry-run/`). This
+repository stages twenty-seven of its own in `conformance/action-receipt/`, in no corpus and read
+by no conformance class: a valid case of each member, a read-back of the same scope as the control, and a case of each of these
+refusals: `malformed` for a citation's digest, kind or `id` out of its form, an `id` given twice, an
+entry with a fourth member, an empty list or one of nine entries, `approvalsResolved` of `false` or
+without `approvals`, `scopeSalt` without `scope`, a `scope` out of its form, a dry-run receipt held
+as a receipt, and a dry-run receipt carrying `adapter`, `scopeSalt` or an action receipt's members;
+`signature-mismatch` for a citation added after signing, an action receipt's members signed under
+the dry-run prefix, and a dry-run receipt signed under the receipt prefix; `key-mismatch` for a
+dry-run receipt whose `keyId` names another key; `seal-scope-mismatch`, twice; and
+`action-reconciliation-unresolved`. Three refusals have no vector yet: a dry-run receipt whose
+action carries `observedAt` or `delivery`, and one whose `alg` is not the pinned key's. An `id` or a
+`scope` out of its form is shown by its length alone.
 
 ## Implementation
 
@@ -445,12 +498,21 @@ by someone with no access to the Go code, whose disagreements would be the findi
 exercise is still owed: `verify-ts` was written to the text by an author who knew part of the
 reference.
 
+*Amended 2026-12-25:* the gateway's Go verifier and `verify-ts` both read the new members and the
+dry-run receipt, from the gateway's releases `v0.39.0` and `v0.41.0`. Neither is independent, as
+above. No reader of this repository reads an action receipt.
+
 ## Unresolved questions
 
 1. **Approval evidence.** A token proves who asked. What would evidence that a person approved
    *this* action — a signed statement over the request commitment and the decision claim,
    under a key the person holds — and where would it live? The plan names this open; nothing
    here answers it.
+   *Amended 2026-12-25:* narrowed, not closed. An action receipt can now carry, under the
+   signature, the requester's citation of an approval record by its kind, id and digest, and the
+   gateway's mark that it found each cited record before the write. What a record must hold, who
+   signs it, and how a verifier could check it stay open. The record's format is outside the
+   gateway and outside this record.
 2. **A row's citation of a page.** A matrix row cites the page receipt it was transcribed under;
    the page receipt names each item by digest in `pageItems`, and the verifier checks the form
    of that list and nothing about its correspondence to the artifact. Which item a row came

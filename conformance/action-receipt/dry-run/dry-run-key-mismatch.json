@@ -1,0 +1,14 @@
+{
+  "name": "dry-run-key-mismatch",
+  "note": "dry-run with its keyId replaced, before signing, by the key identifier of another key, the first 32 characters of SHA-256 over the label: it is signed by the test key, which its keyId does not name, so it is key-mismatch. As a receipt it is malformed.",
+  "receipt": "{\"action\":{\"approvals\":[{\"digest\":\"sha256:a88395c29c764300f9a1e05d4db8f0a556741c1a90d4ee891fed8f377594bc9a\",\"id\":\"change-100\",\"kind\":\"single\"}],\"cites\":[{\"callIndex\":0,\"sessionId\":\"s1\",\"signature\":\"c0c5c2b15c62598419c19ad1d595cf5de8a6b9bc208cd9110818251e6cf71a5c6524bf114561f23d27972f6062da3dd4ada34dc0197a39be5d14d64d952c1e09\"}],\"decision\":{\"packDigest\":\"sha256:ff1c071a6687dffeab323f08aade4d3faa850dbfa29f08370182cf5596ccda3b\",\"recordDigest\":\"sha256:0b7b424745afe8f268fc63132c698f09423a6a184b91fe7b66f33a5099cc3fe3\"},\"request\":\"sha256:a7493430d700015171934b275832fe4cb7149af3ee540a3b259d1f9dbb6a3ab2\",\"requester\":{\"issuer\":\"https://login.example.com/\",\"subject\":\"requester@example.com\",\"tokenDigest\":\"sha256:eac895d97ea8ccf9bccd6562983a046a2929db021d6cddf4b9fe9e70273f355e\"},\"tool\":{\"endpoint\":null,\"name\":\"update_ticket\",\"shape\":\"mcp\"}},\"authority\":\"gateway:example\",\"dryRunVersion\":\"1\",\"keyId\":\"c9ddb016dd969fff9669351f0403980e\",\"servedAt\":\"2026-12-01T09:00:03Z\",\"signature\":\"3f2b4a80492b0c12a1bf524c66bc2d5fadead45218bb926517137481ab5710467657ca8a4d32bc5344c46d1ca11a97c9452c73144fe13dda4d623d7d43fa4802\",\"source\":\"tickets/write\"}",
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "status": "key-mismatch"
+      }
+    ]
+  },
+  "asReceipt": "malformed"
+}

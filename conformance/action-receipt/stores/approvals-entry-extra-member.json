@@ -1,0 +1,31 @@
+{
+  "name": "approvals-entry-extra-member",
+  "note": "approvals-cited with an issuer member added to the single citation before signing: each entry is exactly {kind, id, digest}, so the receipt is malformed.",
+  "authority": "gateway:example",
+  "files": {
+    "artifacts/98274b0865d07b4a1ceb4ff94045712bbf4dddc51ef75c29dc6857d3933e11d6": "{\"ticket\":\"T-100\",\"state\":\"open\"}",
+    "artifacts/0dea7e89ab95bde742737d388ee9f304ee2641cd04ade8376baaf311a6fb2e68": "{\"ticket\":\"T-100\",\"state\":\"approved\"}",
+    "receipts/s1/0.json": "{\"acquisition\":{\"adapter\":{\"digest\":\"sha256:8417a8e8d434d164fe01e17e11dce35b196a75f8d8eb68dee39b3fb8f984226a\",\"name\":\"adapter-mcp\",\"version\":\"1.0\"},\"endpoint\":null,\"observedAt\":\"2026-12-01T09:00:00Z\",\"peerIdentity\":null,\"schema\":null,\"shape\":\"mcp\",\"snapshot\":null,\"statement\":\"sha256:8f0f2ab08b528842dc1b60d3c57f80f151f44b7ace70deceb79188acb81c7444\",\"upstreamToken\":null},\"argumentsCommitment\":\"sha256:9156cae1a5adddc5b709ea6c345bc9f07395dc92591147dfa81f6877ea71eedf\",\"authority\":\"gateway:example\",\"callIndex\":0,\"caller\":null,\"keyId\":\"ddb406e95cad582adc111a7d6fbff25d\",\"kind\":\"acquisition\",\"prevSignature\":null,\"receiptVersion\":\"3\",\"resultDigest\":\"sha256:98274b0865d07b4a1ceb4ff94045712bbf4dddc51ef75c29dc6857d3933e11d6\",\"servedAt\":\"2026-12-01T09:00:00Z\",\"sessionId\":\"s1\",\"signature\":\"c0c5c2b15c62598419c19ad1d595cf5de8a6b9bc208cd9110818251e6cf71a5c6524bf114561f23d27972f6062da3dd4ada34dc0197a39be5d14d64d952c1e09\",\"source\":\"tickets/live\"}\n",
+    "receipts/s1/1.json": "{\"action\":{\"adapter\":{\"digest\":\"sha256:5d3c4550f3ed881b38a1ef04b8773ad02558c91395f0f2d4333f32d09d1a81aa\",\"name\":\"executor\",\"version\":\"1.0\"},\"approvals\":[{\"digest\":\"sha256:a88395c29c764300f9a1e05d4db8f0a556741c1a90d4ee891fed8f377594bc9a\",\"id\":\"change-100\",\"issuer\":\"example\",\"kind\":\"single\"},{\"digest\":\"sha256:ddc43c70b0ff8a6ce21424e082adc3b97c4f3c8ae848cddad9501b8bfbb27a29\",\"id\":\"standing-7\",\"kind\":\"standing\"}],\"cites\":[{\"callIndex\":0,\"sessionId\":\"s1\",\"signature\":\"c0c5c2b15c62598419c19ad1d595cf5de8a6b9bc208cd9110818251e6cf71a5c6524bf114561f23d27972f6062da3dd4ada34dc0197a39be5d14d64d952c1e09\"}],\"decision\":{\"packDigest\":\"sha256:ff1c071a6687dffeab323f08aade4d3faa850dbfa29f08370182cf5596ccda3b\",\"recordDigest\":\"sha256:0b7b424745afe8f268fc63132c698f09423a6a184b91fe7b66f33a5099cc3fe3\"},\"observedAt\":\"2026-12-01T09:00:02Z\",\"request\":\"sha256:a7493430d700015171934b275832fe4cb7149af3ee540a3b259d1f9dbb6a3ab2\",\"requester\":{\"issuer\":\"https://login.example.com/\",\"subject\":\"requester@example.com\",\"tokenDigest\":\"sha256:eac895d97ea8ccf9bccd6562983a046a2929db021d6cddf4b9fe9e70273f355e\"},\"tool\":{\"endpoint\":null,\"name\":\"update_ticket\",\"shape\":\"mcp\"}},\"argumentsCommitment\":\"sha256:f96d764be68606b960634f4d554cd2ac3d2dd99773d63288766ab6ce2f189872\",\"authority\":\"gateway:example\",\"callIndex\":1,\"caller\":{\"issuer\":\"https://login.example.com/\",\"subject\":\"requester@example.com\",\"tokenDigest\":\"sha256:eac895d97ea8ccf9bccd6562983a046a2929db021d6cddf4b9fe9e70273f355e\"},\"keyId\":\"ddb406e95cad582adc111a7d6fbff25d\",\"kind\":\"action\",\"prevSignature\":\"c0c5c2b15c62598419c19ad1d595cf5de8a6b9bc208cd9110818251e6cf71a5c6524bf114561f23d27972f6062da3dd4ada34dc0197a39be5d14d64d952c1e09\",\"receiptVersion\":\"3\",\"resultDigest\":\"sha256:0dea7e89ab95bde742737d388ee9f304ee2641cd04ade8376baaf311a6fb2e68\",\"servedAt\":\"2026-12-01T09:00:03Z\",\"sessionId\":\"s1\",\"signature\":\"e349a84f0f66bbe42850626b02beb08d8520576e60ce29a225976f86a54c74b71ced1cd59a4bbadf547e748ba2aee057c6c21da94e4b244893c0346fdcf2200b\",\"source\":\"tickets/write\"}\n"
+  },
+  "registry": "{\"finalCount\":2,\"keyId\":\"ddb406e95cad582adc111a7d6fbff25d\",\"sealedAt\":\"2026-12-01T09:00:05Z\",\"sessionId\":\"s1\",\"signature\":\"4c47eecf64985e32b7263e0680c6d57b5c9446e1f028648cb5af224070a81bfa05d31702fed78369625b2c790c7e36e1051fd4efbbf0823aded459bff3e0b301\"}\n",
+  "decisionRecords": {
+    "audit/evaluations.jsonl": "{\"cites\":[{\"callIndex\":0,\"sessionId\":\"s1\",\"signature\":\"c0c5c2b15c62598419c19ad1d595cf5de8a6b9bc208cd9110818251e6cf71a5c6524bf114561f23d27972f6062da3dd4ada34dc0197a39be5d14d64d952c1e09\"}],\"kind\":\"evaluation\",\"pack\":{\"digest\":\"sha256:ff1c071a6687dffeab323f08aade4d3faa850dbfa29f08370182cf5596ccda3b\"},\"recordVersion\":\"1\"}\n"
+  },
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "callIndex": 0,
+        "sessionId": "s1",
+        "status": "ok"
+      },
+      {
+        "file": "1.json",
+        "sessionId": "s1",
+        "status": "malformed"
+      }
+    ],
+    "observations": []
+  }
+}

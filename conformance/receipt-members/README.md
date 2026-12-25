@@ -6,6 +6,10 @@ They are staged: in no corpus, in no release bundle, not served by the site, and
 nothing, and no claim may cite them. They change no answer: each states what the text already says.
 Every value is synthetic.
 
+This directory holds optional members of the dialect receipt (`callRef`).
+[`../action-receipt/`](../action-receipt/) holds the action-receipt members of dialect §10 and the
+dry-run receipt, in the forms of the gateway's corpus. Neither holds the other's.
+
 ## The key
 
 Every receipt is signed under RFC 8032 section 7.1 TEST 1's published seed,
@@ -40,10 +44,12 @@ The preparation files are named as the end-to-end vectors of format `4.0.0` name
 here is of format `3.0.0`, which both of the repository's readers read: one `operation` source,
 `ticket`, whose read copies one fact.
 
-A later member takes a directory of its own beside `call-ref/`, and a row in the manifest for each of
-its vectors. No preparation reads a receipt of kind `action`, so such a vector holds `receipt.json`,
-and its row gives no `preparationVerifier` answer; the table of such a vector gives `none` for its
-preparation. A row holds the preparation files exactly when it gives that answer. Any other file a member's answers need sits beside
+A later optional member of the dialect receipt takes a directory of its own beside `call-ref/`, and
+a row in the manifest for each of its vectors. The action-receipt members of dialect §10 do not:
+their vectors are in [`../action-receipt/`](../action-receipt/). Where a member of this directory
+is shown on a receipt of kind `action`, no preparation reads that receipt, so such a vector holds
+`receipt.json`, and its row gives no `preparationVerifier` answer; the table of such a vector gives
+`none` for its preparation. A row holds the preparation files exactly when it gives that answer. Any other file a member's answers need sits beside
 `receipt.json` and is named in the row's `files`.
 
 Each row of the manifest gives the vector's `id`, its `member`, its `path`, its `receiptKind`, the

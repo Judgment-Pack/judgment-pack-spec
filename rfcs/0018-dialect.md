@@ -25,7 +25,8 @@
   the batch id bound, issue #351; deposed objects, issue #348; and, by the maintainer's rulings,
   the kind in version 3, its first format table, its vectors written by hand, and
   `FACTS-ID-LIMIT` in the registry companion's list; the kind's reading moved to a companion of its
-  own, `spec/terraform-file.md`, with its first table's release, `1.0.0`, issue #365)
+  own, `spec/terraform-file.md`, with its first table's release, `1.0.0`, issue #365), 2026-12-25
+  (an action receipt's approval citations, dry-run receipt and scope, issue #391)
 - Issue: [#141](https://github.com/Judgment-Pack/judgment-pack-spec/issues/141); the direction it
   serves is [#142](https://github.com/Judgment-Pack/judgment-pack-spec/issues/142)
 
@@ -1429,6 +1430,75 @@ record.
 either repository reader; the companion's machine-readable code list and format table, its
 vectors, and a second reader of it; and the kind's place in a dialect document, which waits on
 version 3.
+
+## Amendment of 2026-12-25: an action receipt's approval citations, dry-run receipt and scope
+
+This amendment answers
+[issue #391](https://github.com/Judgment-Pack/judgment-pack-spec/issues/391). As the maintainer's
+note on the issue directs, its text follows the reference gateway's decision records ADR-0054 and
+ADR-0063, which the gateway built in its releases `v0.39.0` and `v0.41.0`. Where a record and the
+gateway's code differ, the text follows the code. The Specification and companion are amended
+equally, in §10. The status stays Accepted.
+
+**What changes.** §10 states three optional, signed members of an action receipt and the dry-run
+receipt:
+
+1. **`action.approvals`**, the requester's citations of approval records, each by its kind, id and
+   digest. *Why:* the issue asks that an action receipt may cite an external approval record under
+   the signature. The record's format is left out, as the issue says.
+2. **`action.approvalsResolved`**, the gateway's mark that it found each cited record before the
+   write. *Why:* ADR-0063 adds it, and the maintainer's note names that record.
+3. **`scope`** on an action, with its `scopeSalt`, as acquisitions carry it. *Why:* the issue asks
+   that an action receipt names its scope as acquisition receipts do.
+4. **The dry-run receipt**, signed under a prefix of its own and accepted by no verifier as an
+   action. *Why:* the issue asks that a dry run is told apart under the signature.
+
+§10 also names the refusals a verifier makes of them: `malformed` for a member out of its form or
+a dry-run receipt held as a receipt; `signature-mismatch` for a member added after signing, for an
+action's members signed under the dry-run prefix, and for a dry-run receipt signed under the
+receipt prefix; `key-mismatch` for a dry-run receipt whose `keyId` or `alg` is not the pinned
+key's; `seal-scope-mismatch` for an action of another scope than its session's seal; and `action-reconciliation-unresolved` for a read-back of another
+scope than its action. ADR-0054 gives a dry-run's action seven members; ADR-0063 adds
+`approvalsResolved`, and the gateway's code reads it, so §10 does too.
+
+**What does not change.** No preparation reads the output side, and no conformance class reads
+these members. Core `0.6.0`, its schema, its text and its corpora are unchanged, and so is every
+file of the `0.6.0` normative record. No vector of any corpus changes its verdict. A receipt
+without the members verifies as it did before. The release is `v0.6.2`, a same-selector patch
+release.
+
+**Conformance.** Twenty-seven vectors are staged in `conformance/action-receipt/`, in no corpus:
+a valid case of each member, a read-back of the same scope as the control, and a case of each of
+these refusals: `malformed` for a citation's digest, kind or `id` out of its form, an `id` given twice, an
+entry with a fourth member, an empty list or one of nine entries, `approvalsResolved` of `false` or
+without `approvals`, `scopeSalt` without `scope`, a `scope` out of its form, a dry-run receipt held
+as a receipt, and a dry-run receipt carrying `adapter`, `scopeSalt` or an action receipt's members;
+`signature-mismatch` for a citation added after signing, an action receipt's members signed under
+the dry-run prefix, and a dry-run receipt signed under the receipt prefix; `key-mismatch` for a
+dry-run receipt whose `keyId` names another key; `seal-scope-mismatch`, twice; and
+`action-reconciliation-unresolved`. Three refusals have no vector yet: a dry-run receipt whose
+action carries `observedAt` or `delivery`, and one whose `alg` is not the pinned key's. An `id` or a
+`scope` out of its form is shown by its length alone.
+ADR-0054 placed no vectors in this repository; the issue asks for them here. They are signed under
+the gateway's published test seed. Their expected verdicts were written by hand from the gateway's
+text, and both gateway verifiers gave each of them before the vectors were frozen. A test holds
+each file to the SHA-256 its README records, and each signature to the prefix its verdict rests on.
+It also checks the form rules of the approvals, the scope and the dry-run receipt from each
+vector's bytes, and holds the result to the stated verdict.
+
+**What this amendment leaves open.**
+
+- A reader of these members in this repository. Neither verifier here reads an action receipt.
+- A scoped action's citation of a receipt of another scope. The gateway refuses it before the
+  write, and no verifier compares it, so no vector shows it.
+- An approval citation whose digest is of its form but names no record. A verifier holds no
+  approval record, so it finds a digest out of its form and nothing more. The gateway's check
+  against its directory happens before the write, and no vector here shows it.
+- What would evidence that a person approved the action
+  ([RFC 0014](0014-lineage-record-and-action-binding.md), Unresolved 1).
+- The reference gateway's later rules for an approval record: a record acted on by one action key
+  and within an age, and a decision policy that requires a resolved approval (its ADR-0085,
+  proposed). The issue does not ask for them.
 
 ## Specification
 
@@ -3521,8 +3591,63 @@ argument to a fact the record evaluated; by `fix`, an argument to a value the po
 §1.2a, "What `decision` establishes"): not that the target read the arguments as intended, not that
 the target was unchanged since the record, and not that a person approved the write.
 
-No preparation reads the output side, and no conformance class of this document reads it. Its
-vectors are deferred to a later RFC.
+An action receipt may carry three more members, each optional and each signed with every other
+member (gateway §1.2a; the reference gateway's ADR-0054, from its release `v0.39.0`, and ADR-0063,
+from `v0.41.0`). A receipt without them verifies as it did before. A verifier that does not know
+them tolerates them, and checks none of their forms.
+
+- **`action.approvals`** cites the approval records the requester relied on: 1 to 8 entries, each
+  exactly `{kind, id, digest}`, no `id` given twice. `kind` is `"single"`, a record that approves
+  this one action, or `"standing"`, a record that authorizes writes of a class over time. `id` is
+  the record's own identifier, in the form of a scope identifier. `digest` is `"sha256:"` and 64
+  lowercase hexadecimal characters over the record's exact bytes. The record's format is neither
+  this document's nor the gateway's. A verifier checks the form of a citation and reads no record.
+  A citation's `id` is in the clear in the receipt, so a system should mint opaque ones, and its
+  `digest` is unsalted, so a record of little entropy can be guessed from it.
+- **`action.approvalsResolved`** is the value `true`, and only beside `approvals`. The signing
+  gateway signs it when it found each cited record before the write was sent, as below. A verifier
+  resolves nothing again.
+- **`scope`**, at the top level and with its `scopeSalt`, names the scope identifier the operator
+  fixed on the write source, as an acquisition's does. The session's seal holds an action's scope
+  as it holds an acquisition's (`seal-scope-mismatch`). A read-back resolves its action only where
+  both carry the same scope or neither carries one (`action-reconciliation-unresolved`). The
+  gateway refuses, before anything is sent, a scoped action that cites a receipt of another scope
+  or of none. A verifier resolves a citation by its three strings alone (gateway §4 step 5) and
+  does not compare its scope.
+
+**What a citation shows.** A citation is the requester's claim. It shows that the requester named
+these records, by kind, id and digest, before the write was sent. It never shows that a record
+exists, says what it is claimed to say, was made by anyone in particular, covered this scope or
+this write, or was in force when the write was sent. `approvalsResolved` adds only this: before
+the write, the signing gateway found a regular file at `<kind>/<id>` under its approval-record
+directory for the action's scope, its own directory for an action of no scope, whose bytes hash to
+each cited digest. It does not say that the file is there now, what the record says, or who made
+it. A receipt without `approvalsResolved` says nothing either way. None of these members says that
+a person approved the write.
+
+A **dry-run receipt** (gateway §1.2c) is the gateway's signed word that a write would have passed
+its checks, with nothing sent. It is signed under a prefix of its own,
+`judgment-pack-gateway/dry-run/1:`, and is in no session. It has exactly these members:
+`dryRunVersion`, the string `"1"`; `authority`, `keyId`, `servedAt` and `signature`, as a
+receipt's; `source`, `<platform>/write`; and `action`. It may also carry `alg`, as a receipt does;
+`scope`, exactly when the write source is fixed to a scope identifier; and `delegation`, exactly
+under a delegation, in gateway §11.7's form. Its `action` has exactly `requester`, `decision`,
+`cites`, `tool` and `request`, and may also carry `policy`, `approvals` and `approvalsResolved`.
+It has no `receiptVersion`, `kind`, `sessionId`, `callIndex`, `prevSignature`, `resultDigest`,
+`argumentsCommitment`, `witness`, `scopeSalt` or `artifact`, and its action has no `adapter`,
+`observedAt` or `delivery`, since no target answered. Every receipt verifier finds it `malformed`.
+The members of an action receipt signed under its prefix are `signature-mismatch` as a receipt. So
+no verifier accepts a dry-run as an action. A dry-run verifier holds a dry-run receipt to its own
+form, prefix and pinned key: a member missing, out of its form or not named above, `receiptVersion`
+and `kind` among them, is `malformed`; a `keyId` or an `alg` that is not the pinned key's is
+`key-mismatch`; and a signature under another prefix is `signature-mismatch`.
+
+Any of these members out of its form is `malformed` (gateway §1.4, order 1).
+
+No preparation reads the output side, and no conformance class of this document reads it. The
+vectors of the action receipt members above and of the dry-run receipt are staged in
+`conformance/action-receipt/`, in no corpus, and its README gives each one's expected verdict. The
+rest of the output side has no vectors yet.
 
 ### 11. Verifying a preparation
 

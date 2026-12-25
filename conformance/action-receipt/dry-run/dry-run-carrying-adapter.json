@@ -1,0 +1,14 @@
+{
+  "name": "dry-run-carrying-adapter",
+  "note": "dry-run with the action's adapter added before signing: no target answered a dry-run, so its action has no adapter, and the receipt is malformed. As a receipt it is malformed.",
+  "receipt": "{\"action\":{\"adapter\":{\"digest\":\"sha256:5d3c4550f3ed881b38a1ef04b8773ad02558c91395f0f2d4333f32d09d1a81aa\",\"name\":\"executor\",\"version\":\"1.0\"},\"approvals\":[{\"digest\":\"sha256:a88395c29c764300f9a1e05d4db8f0a556741c1a90d4ee891fed8f377594bc9a\",\"id\":\"change-100\",\"kind\":\"single\"}],\"cites\":[{\"callIndex\":0,\"sessionId\":\"s1\",\"signature\":\"c0c5c2b15c62598419c19ad1d595cf5de8a6b9bc208cd9110818251e6cf71a5c6524bf114561f23d27972f6062da3dd4ada34dc0197a39be5d14d64d952c1e09\"}],\"decision\":{\"packDigest\":\"sha256:ff1c071a6687dffeab323f08aade4d3faa850dbfa29f08370182cf5596ccda3b\",\"recordDigest\":\"sha256:0b7b424745afe8f268fc63132c698f09423a6a184b91fe7b66f33a5099cc3fe3\"},\"request\":\"sha256:a7493430d700015171934b275832fe4cb7149af3ee540a3b259d1f9dbb6a3ab2\",\"requester\":{\"issuer\":\"https://login.example.com/\",\"subject\":\"requester@example.com\",\"tokenDigest\":\"sha256:eac895d97ea8ccf9bccd6562983a046a2929db021d6cddf4b9fe9e70273f355e\"},\"tool\":{\"endpoint\":null,\"name\":\"update_ticket\",\"shape\":\"mcp\"}},\"authority\":\"gateway:example\",\"dryRunVersion\":\"1\",\"keyId\":\"ddb406e95cad582adc111a7d6fbff25d\",\"servedAt\":\"2026-12-01T09:00:03Z\",\"signature\":\"55c365240437c542e0e1108c055c852b8ae96f7011ab615d9f3e96267d97b73fa9b516ad31084d2b165fe8d4e966ce1760c8d2b43e0794ee75cc3963406d7c08\",\"source\":\"tickets/write\"}",
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "status": "malformed"
+      }
+    ]
+  },
+  "asReceipt": "malformed"
+}

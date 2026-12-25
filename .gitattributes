@@ -25,6 +25,12 @@ conformance/dialect/** export-ignore -text
 conformance/delegation export-ignore
 conformance/delegation/** export-ignore -text
 
+# The action receipt vectors of spec/dialect.md section 10 are staged, in no corpus, and no
+# conformance class reads them (conformance/action-receipt/README.md), so no bundle carries them.
+# The README records each file's SHA-256, so no checkout may convert a line ending in them.
+conformance/action-receipt export-ignore
+conformance/action-receipt/** export-ignore -text
+
 # The receipt-member vectors are staged, in no corpus (conformance/receipt-members/README.md), so no
 # bundle carries them. They are held to the SHA-256 digests their manifest records, and their
 # generator writes them again byte for byte, so no checkout may convert a line ending in them.
