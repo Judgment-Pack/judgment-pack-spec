@@ -1,0 +1,14 @@
+{
+  "name": "dry-run-relabelled-as-action",
+  "note": "The members of a version 3 action receipt, receiptVersion \"3\" and kind \"action\" among them, signed under the dry-run prefix: as a receipt it is of its form and signature-mismatch, since no receipt is signed under that prefix; as a dry-run receipt it holds members its form does not have, so malformed.",
+  "receipt": "{\"action\":{\"adapter\":{\"digest\":\"sha256:5d3c4550f3ed881b38a1ef04b8773ad02558c91395f0f2d4333f32d09d1a81aa\",\"name\":\"executor\",\"version\":\"1.0\"},\"approvals\":[{\"digest\":\"sha256:a88395c29c764300f9a1e05d4db8f0a556741c1a90d4ee891fed8f377594bc9a\",\"id\":\"change-100\",\"kind\":\"single\"}],\"cites\":[{\"callIndex\":0,\"sessionId\":\"s1\",\"signature\":\"c0c5c2b15c62598419c19ad1d595cf5de8a6b9bc208cd9110818251e6cf71a5c6524bf114561f23d27972f6062da3dd4ada34dc0197a39be5d14d64d952c1e09\"}],\"decision\":{\"packDigest\":\"sha256:ff1c071a6687dffeab323f08aade4d3faa850dbfa29f08370182cf5596ccda3b\",\"recordDigest\":\"sha256:0b7b424745afe8f268fc63132c698f09423a6a184b91fe7b66f33a5099cc3fe3\"},\"observedAt\":\"2026-12-01T09:00:02Z\",\"request\":\"sha256:a7493430d700015171934b275832fe4cb7149af3ee540a3b259d1f9dbb6a3ab2\",\"requester\":{\"issuer\":\"https://login.example.com/\",\"subject\":\"requester@example.com\",\"tokenDigest\":\"sha256:eac895d97ea8ccf9bccd6562983a046a2929db021d6cddf4b9fe9e70273f355e\"},\"tool\":{\"endpoint\":null,\"name\":\"update_ticket\",\"shape\":\"mcp\"}},\"argumentsCommitment\":\"sha256:f96d764be68606b960634f4d554cd2ac3d2dd99773d63288766ab6ce2f189872\",\"authority\":\"gateway:example\",\"callIndex\":1,\"caller\":{\"issuer\":\"https://login.example.com/\",\"subject\":\"requester@example.com\",\"tokenDigest\":\"sha256:eac895d97ea8ccf9bccd6562983a046a2929db021d6cddf4b9fe9e70273f355e\"},\"keyId\":\"ddb406e95cad582adc111a7d6fbff25d\",\"kind\":\"action\",\"prevSignature\":\"c0c5c2b15c62598419c19ad1d595cf5de8a6b9bc208cd9110818251e6cf71a5c6524bf114561f23d27972f6062da3dd4ada34dc0197a39be5d14d64d952c1e09\",\"receiptVersion\":\"3\",\"resultDigest\":\"sha256:0dea7e89ab95bde742737d388ee9f304ee2641cd04ade8376baaf311a6fb2e68\",\"servedAt\":\"2026-12-01T09:00:03Z\",\"sessionId\":\"s1\",\"signature\":\"4716126c86308ca696a52c520fc556ec890f51f4bfb89ced3f829de5d62b3b83da7078923ac19aaf00f2808751e224f5cf23b5e432201ba8fb2a58daf82f090f\",\"source\":\"tickets/write\"}",
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "status": "malformed"
+      }
+    ]
+  },
+  "asReceipt": "signature-mismatch"
+}

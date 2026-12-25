@@ -7,6 +7,20 @@ here.
 
 ### Added
 
+- **An action receipt's approval citations, dry-run receipt and scope** (`spec/dialect.md` §10,
+  RFC 0018's amendment of 2026-12-25, issue #391; the reference gateway's ADR-0054, release
+  `v0.39.0`, and ADR-0063, release `v0.41.0`): an action receipt may carry, each optional and
+  signed, `action.approvals`, the requester's citations of approval records by kind, id and digest;
+  `action.approvalsResolved`, the gateway's mark that it found each cited record before the write;
+  and `scope`, with its `scopeSalt`, as an acquisition carries it. The dry-run receipt is signed
+  under a prefix of its own, and no verifier accepts it as an action. A citation is the requester's
+  claim, and none of the members says that a person approved the write. RFC 0014 records the same
+  members in place, its Unresolved 1 narrowed and not closed. Sixteen vectors, signed under the
+  gateway's published test seed, are staged in `conformance/action-receipt/`, in no corpus: no
+  reader of this repository reads an action receipt. A receipt without the members verifies as it
+  did before, and no vector of any corpus changes its verdict. A same-selector patch release,
+  `0.6.2`: Core `specVersion` `0.6.0`, its schema, text and corpora are unchanged.
+
 - RFC 0027 (#252), a Draft, proposes bounded optional pack-design advisories for compatible
   agreement, scoped coverage and reachability, exception effects and unknown blocking. A closed
   finite-domain report proposal binds exact pack/domain bytes, distinguishes proof from possibility

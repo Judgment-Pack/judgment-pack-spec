@@ -44,7 +44,10 @@ out of band. The shipped instance is the reference gateway's version 3 receipt
 
 **Produces.** Receipts and session seals. An acquisition receipt attests the bytes a source
 returned. An action receipt records an authenticated write request made through the gateway and the
-target's response ([RFC 0015](../../rfcs/0015-reported-receipts.md), Summary).
+target's response ([RFC 0015](../../rfcs/0015-reported-receipts.md), Summary). From the gateway's
+release `v0.39.0` it also signs a dry-run receipt: its word that a write would have passed its
+checks, with nothing sent. A dry-run receipt is in no session, and no verifier takes it for an
+action ([`spec/dialect.md`](../../spec/dialect.md) §10).
 
 **Trusts.** Its own signing key, and the identity check at its boundary for who asked
 ([gateway §5](https://github.com/Judgment-Pack/judgment-pack-gateway/blob/v0.24.0/SPEC.md#5-trust-boundary-and-honest-bounds)).

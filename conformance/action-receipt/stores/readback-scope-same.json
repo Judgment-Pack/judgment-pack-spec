@@ -1,0 +1,44 @@
+{
+  "name": "readback-scope-same",
+  "note": "An uncertain action of scope-a and its read-back in another session of scope-a: a read-back resolves its action where both carry the same scope. Every receipt is ok, and the action is observed committed.",
+  "authority": "gateway:example",
+  "files": {
+    "artifacts/98274b0865d07b4a1ceb4ff94045712bbf4dddc51ef75c29dc6857d3933e11d6": "{\"ticket\":\"T-100\",\"state\":\"open\"}",
+    "artifacts/118b511a7709b502df7539d4d79318cb6ca65ef2db286a3016c9db5a355e9998": "{\"observer\":\"gateway\",\"outcome\":\"uncertain\"}",
+    "artifacts/e579152f34a01dca7f6190062cfe4fe0ab426cbc19415086300d7b9032312d5d": "{\"key\":\"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\",\"state\":\"done\"}",
+    "receipts/s1/0.json": "{\"acquisition\":{\"adapter\":{\"digest\":\"sha256:8417a8e8d434d164fe01e17e11dce35b196a75f8d8eb68dee39b3fb8f984226a\",\"name\":\"adapter-mcp\",\"version\":\"1.0\"},\"endpoint\":null,\"observedAt\":\"2026-12-01T09:00:00Z\",\"peerIdentity\":null,\"schema\":null,\"shape\":\"mcp\",\"snapshot\":null,\"statement\":\"sha256:8f0f2ab08b528842dc1b60d3c57f80f151f44b7ace70deceb79188acb81c7444\",\"upstreamToken\":null},\"argumentsCommitment\":\"sha256:9156cae1a5adddc5b709ea6c345bc9f07395dc92591147dfa81f6877ea71eedf\",\"authority\":\"gateway:example\",\"callIndex\":0,\"caller\":null,\"keyId\":\"ddb406e95cad582adc111a7d6fbff25d\",\"kind\":\"acquisition\",\"prevSignature\":null,\"receiptVersion\":\"3\",\"resultDigest\":\"sha256:98274b0865d07b4a1ceb4ff94045712bbf4dddc51ef75c29dc6857d3933e11d6\",\"scope\":\"scope-a\",\"scopeSalt\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"servedAt\":\"2026-12-01T09:00:00Z\",\"sessionId\":\"s1\",\"signature\":\"d6868aada700e30f61e2c76908e541b5b46d0db671ae4da568793ce5f71ebe92ab673c95925620a8970f10fe69424d6a93f32bfafdb509e21a74db42c0aace08\",\"source\":\"tickets/live\"}\n",
+    "receipts/s1/1.json": "{\"action\":{\"adapter\":{\"digest\":\"sha256:99f560ae2df762fa6c1b83b43ea2488ee06686676ffe4c85e4452844a3dc1795\",\"name\":\"judgment-pack-gateway/uncertainty\",\"version\":\"1\"},\"cites\":[{\"callIndex\":0,\"sessionId\":\"s1\",\"signature\":\"d6868aada700e30f61e2c76908e541b5b46d0db671ae4da568793ce5f71ebe92ab673c95925620a8970f10fe69424d6a93f32bfafdb509e21a74db42c0aace08\"}],\"decision\":{\"packDigest\":\"sha256:ff1c071a6687dffeab323f08aade4d3faa850dbfa29f08370182cf5596ccda3b\",\"recordDigest\":\"sha256:3d767cdda2c2d57c9120380300904f8fa4c9d6c7bdd24e0ed21ee066fecfc8d9\"},\"delivery\":{\"contract\":\"sha256:c89940ef88aff606a7e7e1175bd4bd5c495eea4d3cbac4deea4afcabff99403f\",\"key\":\"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\",\"outcome\":\"uncertain\"},\"observedAt\":\"2026-12-01T09:00:02Z\",\"request\":\"sha256:a7493430d700015171934b275832fe4cb7149af3ee540a3b259d1f9dbb6a3ab2\",\"requester\":{\"issuer\":\"https://login.example.com/\",\"subject\":\"requester@example.com\",\"tokenDigest\":\"sha256:eac895d97ea8ccf9bccd6562983a046a2929db021d6cddf4b9fe9e70273f355e\"},\"tool\":{\"endpoint\":null,\"name\":\"update_ticket\",\"shape\":\"mcp\"}},\"argumentsCommitment\":\"sha256:f96d764be68606b960634f4d554cd2ac3d2dd99773d63288766ab6ce2f189872\",\"authority\":\"gateway:example\",\"callIndex\":1,\"caller\":{\"issuer\":\"https://login.example.com/\",\"subject\":\"requester@example.com\",\"tokenDigest\":\"sha256:eac895d97ea8ccf9bccd6562983a046a2929db021d6cddf4b9fe9e70273f355e\"},\"keyId\":\"ddb406e95cad582adc111a7d6fbff25d\",\"kind\":\"action\",\"prevSignature\":\"d6868aada700e30f61e2c76908e541b5b46d0db671ae4da568793ce5f71ebe92ab673c95925620a8970f10fe69424d6a93f32bfafdb509e21a74db42c0aace08\",\"receiptVersion\":\"3\",\"resultDigest\":\"sha256:118b511a7709b502df7539d4d79318cb6ca65ef2db286a3016c9db5a355e9998\",\"scope\":\"scope-a\",\"scopeSalt\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"servedAt\":\"2026-12-01T09:00:03Z\",\"sessionId\":\"s1\",\"signature\":\"ebe78dcdbbcc73e689d8d3029757199e5316db910d3b5c1f5b7e3a2042847da6eaddcc29573b27a61994cf9846ec0e5d0ac4c8c04bc2f3e1a350c756af97990c\",\"source\":\"tickets/write\"}\n",
+    "receipts/s2/0.json": "{\"acquisition\":{\"adapter\":{\"digest\":\"sha256:8417a8e8d434d164fe01e17e11dce35b196a75f8d8eb68dee39b3fb8f984226a\",\"name\":\"adapter-mcp\",\"version\":\"1.0\"},\"endpoint\":null,\"observedAt\":\"2026-12-01T09:00:04Z\",\"peerIdentity\":null,\"reconciliation\":{\"action\":{\"callIndex\":1,\"sessionId\":\"s1\",\"signature\":\"ebe78dcdbbcc73e689d8d3029757199e5316db910d3b5c1f5b7e3a2042847da6eaddcc29573b27a61994cf9846ec0e5d0ac4c8c04bc2f3e1a350c756af97990c\"},\"contract\":\"sha256:c89940ef88aff606a7e7e1175bd4bd5c495eea4d3cbac4deea4afcabff99403f\",\"key\":\"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\",\"outcome\":\"committed\"},\"schema\":null,\"shape\":\"mcp\",\"snapshot\":null,\"statement\":\"sha256:21ab832680aa4128a500c6824244cc7e6fbd8d659a39b897894a5c025540e145\",\"upstreamToken\":null},\"argumentsCommitment\":\"sha256:aa52750b722effc4aecae121f2abd0b83d2dd21d84b5fa0f3af0a8358822ead4\",\"authority\":\"gateway:example\",\"callIndex\":0,\"caller\":{\"issuer\":\"https://login.example.com/\",\"subject\":\"requester@example.com\",\"tokenDigest\":\"sha256:d5c2bcab8df5e1fb83a41e4c75671034b3c1e349cff631eecca2f37599fcbedb\"},\"keyId\":\"ddb406e95cad582adc111a7d6fbff25d\",\"kind\":\"acquisition\",\"prevSignature\":null,\"receiptVersion\":\"3\",\"resultDigest\":\"sha256:e579152f34a01dca7f6190062cfe4fe0ab426cbc19415086300d7b9032312d5d\",\"scope\":\"scope-a\",\"scopeSalt\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"servedAt\":\"2026-12-01T09:00:04Z\",\"sessionId\":\"s2\",\"signature\":\"2591cd30239a3711d1be3c893d04e1371e521663e3b3868533ba1dc94a8a869d1e87e617730546acbdea71569e2a90635e510d3585178e5ef87ef166b0ad920b\",\"source\":\"tickets/live\"}\n"
+  },
+  "registry": "{\"finalCount\":2,\"keyId\":\"ddb406e95cad582adc111a7d6fbff25d\",\"scopeDigest\":\"sha256:742731a78bc9ec139e22ed7abddf59108f041e44e7c07903d9c8f90a9fa05268\",\"sealVersion\":\"3\",\"sealedAt\":\"2026-12-01T09:00:05Z\",\"sessionId\":\"s1\",\"signature\":\"7dfaef85d1d1820d419f0fbc3500f733eb1ee282e4a8d35905b2660d4812ccfae5392c6a04eceda846962943079ea994df40dda1167d118f108569db942d4809\"}\n{\"finalCount\":1,\"keyId\":\"ddb406e95cad582adc111a7d6fbff25d\",\"scopeDigest\":\"sha256:3784fca14f28dda66ea3a8e20242a46da0419fa4d0a3f0d9deba333f97e18e0e\",\"sealVersion\":\"3\",\"sealedAt\":\"2026-12-01T09:00:05Z\",\"sessionId\":\"s2\",\"signature\":\"cd47c66fbb5a0653a3d80e12b4b24b2cca4b4cb02bd584bff34c3b9f119a61284087a5648af91ef7b070b04f65c903916e28a3756c8f46012f2f10b8b497760b\"}\n",
+  "decisionRecords": {
+    "audit/evaluations.jsonl": "{\"cites\":[{\"callIndex\":0,\"sessionId\":\"s1\",\"signature\":\"d6868aada700e30f61e2c76908e541b5b46d0db671ae4da568793ce5f71ebe92ab673c95925620a8970f10fe69424d6a93f32bfafdb509e21a74db42c0aace08\"}],\"kind\":\"evaluation\",\"pack\":{\"digest\":\"sha256:ff1c071a6687dffeab323f08aade4d3faa850dbfa29f08370182cf5596ccda3b\"},\"recordVersion\":\"1\"}\n"
+  },
+  "expected": {
+    "ok": true,
+    "findings": [
+      {
+        "callIndex": 0,
+        "sessionId": "s1",
+        "status": "ok"
+      },
+      {
+        "callIndex": 1,
+        "sessionId": "s1",
+        "status": "ok"
+      },
+      {
+        "callIndex": 0,
+        "sessionId": "s2",
+        "status": "ok"
+      }
+    ],
+    "observations": [
+      {
+        "callIndex": 1,
+        "observation": "action-committed",
+        "sessionId": "s1"
+      }
+    ]
+  }
+}

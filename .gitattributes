@@ -25,6 +25,12 @@ conformance/dialect/** export-ignore -text
 conformance/delegation export-ignore
 conformance/delegation/** export-ignore -text
 
+# The action receipt vectors of spec/dialect.md section 10 are staged, in no corpus, and no
+# conformance class reads them (conformance/action-receipt/README.md), so no bundle carries them.
+# The README records each file's SHA-256, so no checkout may convert a line ending in them.
+conformance/action-receipt export-ignore
+conformance/action-receipt/** export-ignore -text
+
 # The companion document RFC 0020 proposes is normative for nothing while the RFC is a draft,
 # so no bundle carries it; acceptance removes this line, as for RFC 0018's Draft.
 spec/workflow.md export-ignore
