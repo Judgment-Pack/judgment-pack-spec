@@ -137,7 +137,7 @@ def receipt(change: Callable[[dict[str, Any]], None]) -> dict[str, Any]:
 # --- The members and their vectors ----------------------------------------------------------------------
 
 # callRef, as a gateway verifier of the reference gateway's release v0.40.0 holds it: 64 lowercase hexadecimal
-# characters (§5.2, check 1; gateway §1.2a, where any other form is `malformed`).
+# characters (§5.2, check 1); this folder names the answer of such a verifier to any other form `malformed`.
 CALL_REF = hashlib.sha256(b"receipt-member vectors callRef 1").hexdigest()
 CALL_REF_FORM = re.compile(r"[0-9a-f]{64}")
 assert CALL_REF_FORM.fullmatch(CALL_REF) and CALL_REF.upper() != CALL_REF

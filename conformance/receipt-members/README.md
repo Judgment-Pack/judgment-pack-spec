@@ -42,7 +42,8 @@ here is of format `3.0.0`, which both of the repository's readers read: one `ope
 
 A later member takes a directory of its own beside `call-ref/`, and a row in the manifest for each of
 its vectors. No preparation reads a receipt of kind `action`, so such a vector holds `receipt.json`,
-and its row gives no `preparationVerifier` answer. Any other file a member's answers need sits beside
+and its row gives no `preparationVerifier` answer; the table of such a vector gives `none` for its
+preparation. A row holds the preparation files exactly when it gives that answer. Any other file a member's answers need sits beside
 `receipt.json` and is named in the row's `files`.
 
 Each row of the manifest gives the vector's `id`, its `member`, its `path`, its `receiptKind`, the
@@ -56,8 +57,9 @@ Each vector names four answers:
 - `signature`: `verifies` when check 2's equation holds under the key. It is the same for every
   verifier, whatever members it knows.
 - `verifierThatKnowsTheMember`: the answer of a verifier that holds the member to its form, as the
-  reference gateway's verifier does from its release `v0.40.0`: `accepted`, or `malformed`, gateway
-  §1.2a's name for a member not of its form.
+  reference gateway's verifier does from its release `v0.40.0`: `accepted`, or `malformed`. For
+  `callRef`, §5.2, check 1, says that such a verifier holds the member to 64 lowercase hexadecimal
+  characters; this folder names the answer of that verifier to any other form `malformed`.
 - `verifierThatDoesNotKnowTheMember`: the answer of a verifier that does not know the member. It
   tolerates the member, as gateway §1.2a tolerates any signed member it does not know, and the
   signature still verifies: `accepted`.
@@ -83,8 +85,7 @@ tolerates any signed member it does not know, and the signature still verifies."
 | [`call-ref-malformed`](call-ref/malformed/) | the same 64 characters in upper case | `verifies` | `malformed` | `accepted` | `reading` |
 
 The three receipts are one receipt but for `callRef` and the signature. The malformed member is of
-the form but for its case, so a verifier that checks its length and its digits and not their case
-accepts it, and only the rule of lowercase refuses it.
+the form but for its case, so it fails only the rule of lowercase.
 
 The three readings are one reading: the same facts, outcomes and citation. The preparations differ
 only by the citation's signature, which covers the member. A preparation verifier holds `callRef` to
@@ -107,6 +108,9 @@ no form, so the malformed member changes its answer no more than the well-formed
   manifest's.
 
 No test here runs a gateway verifier: the answer `malformed` is the text's.
+
+The tests that run a reader or Node's Ed25519 need Node 22.18 or later and are reported as skipped
+without it.
 
 ## How they are written
 

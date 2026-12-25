@@ -60,6 +60,11 @@ def manifest() -> dict[str, Any]:
     return json.loads((MEMBERS / "manifest.json").read_text(encoding="utf-8"))
 
 
+def prepared(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The rows a preparation verifier reads: those that carry a `preparationVerifier` answer."""
+    return [row for row in rows if "preparationVerifier" in row["expected"]]
+
+
 def files_of(row: dict[str, Any]) -> dict[str, bytes]:
     return {name: (MEMBERS / row["path"] / name).read_bytes() for name in row["files"]}
 
@@ -192,30 +197,43 @@ class ReceiptMemberVectorTests(unittest.TestCase):
             files = files_of(row)
             receipt = json.loads(files["receipt.json"])
             self.assertEqual(signing["keyId"], receipt["keyId"], row["id"])
-            self.assertEqual([signing["publicKey"]], [p["publicKey"] for p in json.loads(files["profiles.json"])])
+            if "preparationVerifier" in row["expected"]:
+                self.assertEqual([signing["publicKey"]], [p["publicKey"] for p in json.loads(files["profiles.json"])])
+
+    def test_a_row_holds_the_preparation_files_exactly_when_it_gives_a_preparation_answer(self) -> None:
+        # a later member's vector may hold `receipt.json` alone, its row giving no `preparationVerifier` answer
+        for row in manifest()["vectors"]:
+            with self.subTest(vector=row["id"]):
+                read = "preparationVerifier" in row["expected"]
+                self.assertEqual(sorted(("receipt.json",) + PREPARATION_FILES) if read else ["receipt.json"],
+                                 sorted(row["files"]))
+                self.assertEqual(read, "preparationDigest" in row)
 
     def test_each_receipt_is_the_one_its_preparation_reads(self) -> None:
         for row in manifest()["vectors"]:
             with self.subTest(vector=row["id"]):
                 files = files_of(row)
-                self.assertEqual(json.loads(files["receipt.json"]), receipt_in(files["sources.json"]))
                 self.assertEqual(row["receiptKind"], json.loads(files["receipt.json"])["kind"])
+                if "preparationVerifier" in row["expected"]:
+                    self.assertEqual(json.loads(files["receipt.json"]), receipt_in(files["sources.json"]))
 
     def test_the_answers_of_a_verifier_that_knows_the_member_and_of_one_that_does_not(self) -> None:
         # §5.2, check 1: a gateway verifier of that release holds callRef to 64 lowercase hexadecimal characters; one
-        # that does not know the member tolerates it, and the signature still verifies
+        # that does not know the member tolerates it, and the signature still verifies. The form rule is callRef's, so
+        # it is applied to the rows of that member.
         seen = set()
         for row in manifest()["vectors"]:
             with self.subTest(vector=row["id"]):
                 receipt = json.loads(files_of(row)["receipt.json"])
                 expected = row["expected"]
-                self.assertEqual("callRef", row["member"])
+                self.assertEqual("accepted", expected["verifierThatDoesNotKnowTheMember"])
+                self.assertEqual("verifies", expected["signature"])
+                if row["member"] != "callRef":
+                    continue
                 present = "callRef" in receipt
                 held = present and isinstance(receipt["callRef"], str) and CALL_REF_FORM.fullmatch(receipt["callRef"])
                 self.assertEqual("accepted" if not present or held else "malformed",
                                  expected["verifierThatKnowsTheMember"])
-                self.assertEqual("accepted", expected["verifierThatDoesNotKnowTheMember"])
-                self.assertEqual("verifies", expected["signature"])
                 seen.add((present, bool(held)))
         # a receipt with the member, one without it, and one with it malformed
         self.assertEqual({(True, True), (False, False), (True, False)}, seen)
@@ -249,7 +267,7 @@ class ReceiptMemberVectorTests(unittest.TestCase):
         self.assertEqual([False] * len(changed), self.node_verifies(changed))
 
     def test_both_readers_read_every_preparation_alike(self) -> None:
-        rows = manifest()["vectors"]
+        rows = prepared(manifest()["vectors"])
         cases = [files_of(row) for row in rows]
         second = self.second_reports(cases)
         for row, files, theirs in zip(rows, cases, second):
@@ -310,7 +328,7 @@ class ReceiptMemberVectorTests(unittest.TestCase):
                 self.assertEqual(f"[`{row['id']}`]({row['path']}/)", cells[0])
                 self.assertEqual([f"`{expected['signature']}`", f"`{expected['verifierThatKnowsTheMember']}`",
                                   f"`{expected['verifierThatDoesNotKnowTheMember']}`",
-                                  f"`{expected['preparationVerifier']['result']}`"], cells[2:6])
+                                  f"`{expected.get('preparationVerifier', {}).get('result', 'none')}`"], cells[2:6])
 
 
 if __name__ == "__main__":
