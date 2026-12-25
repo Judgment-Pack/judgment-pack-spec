@@ -7,6 +7,17 @@ here.
 
 ### Added
 
+- **Receipt-member vectors** (`conformance/receipt-members/`, staged in no corpus; #399): three
+  version 3 receipts of the optional, signed `callRef` (`spec/dialect.md` §5.2, check 1), signed
+  under RFC 8032 section 7.1 TEST 1's published seed, so a verifier can check them without the
+  reference gateway: one with the member, one without it, and one whose `callRef` is the same 64
+  characters in upper case. Each names its answers. The signature verifies in all three. A verifier
+  that holds the member to its form accepts the first two and finds the third `malformed`; one that
+  does not know the member accepts all three; and a preparation verifier reads all three as one
+  reading. Both readers read each preparation, and Node's own Ed25519 checks each signature.
+  `tools/receipt_member_vectors.py` writes them again byte for byte. The layout takes each later
+  optional member in a directory of its own. No answer changes, and Core is unchanged.
+
 - RFC 0027 (#252), a Draft, proposes bounded optional pack-design advisories for compatible
   agreement, scoped coverage and reachability, exception effects and unknown blocking. A closed
   finite-domain report proposal binds exact pack/domain bytes, distinguishes proof from possibility
