@@ -1,0 +1,31 @@
+{
+  "acquisition": {
+    "adapter": {
+      "digest": "sha256:ef47e9f081a3618a6c4c2f73e31175bd26b96714c4b26d42c0cd03c84c5e034e",
+      "name": "adapter-mcp",
+      "version": "stand-in"
+    },
+    "endpoint": "stdio:ticket-server",
+    "observedAt": "2026-12-01T11:59:00Z",
+    "peerIdentity": null,
+    "schema": null,
+    "shape": "mcp",
+    "snapshot": null,
+    "statement": null,
+    "upstreamToken": null
+  },
+  "argumentsCommitment": "sha256:7754704a09f26e769f76136bbafb0b1f0748d9742bf94cef52463ed8311e9173",
+  "authority": "test",
+  "callIndex": 0,
+  "callRef": "7fe752961524e2ce34fb0705a75b9688e83cdf4443c5b067edec8ce1ede40a4e",
+  "caller": null,
+  "keyId": "21fe31dfa154a261626bf854046fd227",
+  "kind": "acquisition",
+  "prevSignature": null,
+  "receiptVersion": "3",
+  "resultDigest": "sha256:c58520217f6c75dc0112edfeaff6f0dc4b3afcfb9babdf35c6b1cf8d9258e857",
+  "servedAt": "2026-12-01T11:59:00Z",
+  "sessionId": "receipt-members.session.1",
+  "signature": "b7b34642f8cbaa4dc5ec2f19668366230e67aff93e52a6002e58cafa796bc49a720196b7e044cbb3fd3fe18d48f56a0b24668322d7e9850c769571521b9faf0a",
+  "source": "tickets/server"
+}

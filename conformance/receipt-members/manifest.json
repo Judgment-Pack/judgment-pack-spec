@@ -1,0 +1,147 @@
+{
+ "status": "staged",
+ "specVersion": "0.6.0",
+ "companion": "spec/dialect.md §5.2",
+ "verifiedAt": "2026-12-01T12:00:00Z",
+ "signing": {
+  "identity": "RFC 8032, section 7.1, TEST 1",
+  "seed": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+  "publicKey": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+  "keyId": "21fe31dfa154a261626bf854046fd227",
+  "context": "judgment-pack-gateway/receipt/3:"
+ },
+ "vectors": [
+  {
+   "id": "call-ref-present",
+   "member": "callRef",
+   "path": "call-ref/present",
+   "receiptKind": "acquisition",
+   "files": {
+    "receipt.json": "e3468f9f7e270d6cd1904d04fcdccfc52cbd919860e371f4d838b7fce63e2581",
+    "dialect.json": "060d1d9bfcc6ffae172dbc15e95b1f234ee90af4dbf34f42a17613dc2c10e410",
+    "case.json": "e8da59b3b8f7220b65dabeede7b8255be6d7d686101134f9d2f97e27a60ff7b7",
+    "sources.json": "628c322ba88f647ec5e5323bb835bcabebae95c24fdd825c2dc876fb2f748cfe",
+    "profiles.json": "41ce1348b2b731aca774c9aca1173b8f5a052d6cf021b411f97f7a912ef34dda",
+    "preparation.json": "b27a3a109674b89e595243db53ee08600c019e8e468fc00483b2e293422e4385"
+   },
+   "expected": {
+    "signature": "verifies",
+    "verifierThatKnowsTheMember": "accepted",
+    "verifierThatDoesNotKnowTheMember": "accepted",
+    "preparationVerifier": {
+     "result": "reading",
+     "facts": {
+      "ticket": {
+       "status": "open"
+      }
+     },
+     "outcomes": {
+      "case": {
+       "status": "resolved",
+       "reason": "copied"
+      },
+      "ticket": {
+       "status": "resolved",
+       "reason": "copied"
+      }
+     },
+     "cites": [
+      [
+       "receipt-members.session.1",
+       0
+      ]
+     ]
+    }
+   },
+   "preparationDigest": "sha256:b27a3a109674b89e595243db53ee08600c019e8e468fc00483b2e293422e4385"
+  },
+  {
+   "id": "call-ref-absent",
+   "member": "callRef",
+   "path": "call-ref/absent",
+   "receiptKind": "acquisition",
+   "files": {
+    "receipt.json": "8cf8c154e99de0d6a4d90306fd6026aba395832c39921384cf583c5a2981513c",
+    "dialect.json": "060d1d9bfcc6ffae172dbc15e95b1f234ee90af4dbf34f42a17613dc2c10e410",
+    "case.json": "e8da59b3b8f7220b65dabeede7b8255be6d7d686101134f9d2f97e27a60ff7b7",
+    "sources.json": "8d6334b89d07a20e7c566f36959bf632c4c62fb7cdb89e4cccac064aac8b84df",
+    "profiles.json": "41ce1348b2b731aca774c9aca1173b8f5a052d6cf021b411f97f7a912ef34dda",
+    "preparation.json": "711c0d824d6ab3f0760b5843b93a1b214d9b0af63a0465e89b3ee2434e1e131c"
+   },
+   "expected": {
+    "signature": "verifies",
+    "verifierThatKnowsTheMember": "accepted",
+    "verifierThatDoesNotKnowTheMember": "accepted",
+    "preparationVerifier": {
+     "result": "reading",
+     "facts": {
+      "ticket": {
+       "status": "open"
+      }
+     },
+     "outcomes": {
+      "case": {
+       "status": "resolved",
+       "reason": "copied"
+      },
+      "ticket": {
+       "status": "resolved",
+       "reason": "copied"
+      }
+     },
+     "cites": [
+      [
+       "receipt-members.session.1",
+       0
+      ]
+     ]
+    }
+   },
+   "preparationDigest": "sha256:711c0d824d6ab3f0760b5843b93a1b214d9b0af63a0465e89b3ee2434e1e131c"
+  },
+  {
+   "id": "call-ref-malformed",
+   "member": "callRef",
+   "path": "call-ref/malformed",
+   "receiptKind": "acquisition",
+   "files": {
+    "receipt.json": "f1114065a3dddb1b5bea6eb9115698110def5a6482a9415b960f01727830ccb2",
+    "dialect.json": "060d1d9bfcc6ffae172dbc15e95b1f234ee90af4dbf34f42a17613dc2c10e410",
+    "case.json": "e8da59b3b8f7220b65dabeede7b8255be6d7d686101134f9d2f97e27a60ff7b7",
+    "sources.json": "a2acafb00bfadd67fe7141c7286e24745c49fcd9dd7438510475cdcb3a7534d7",
+    "profiles.json": "41ce1348b2b731aca774c9aca1173b8f5a052d6cf021b411f97f7a912ef34dda",
+    "preparation.json": "c8542d48ab943a341c06bb883e0204d331155c8f19aee9bc04b97fc39900383f"
+   },
+   "expected": {
+    "signature": "verifies",
+    "verifierThatKnowsTheMember": "malformed",
+    "verifierThatDoesNotKnowTheMember": "accepted",
+    "preparationVerifier": {
+     "result": "reading",
+     "facts": {
+      "ticket": {
+       "status": "open"
+      }
+     },
+     "outcomes": {
+      "case": {
+       "status": "resolved",
+       "reason": "copied"
+      },
+      "ticket": {
+       "status": "resolved",
+       "reason": "copied"
+      }
+     },
+     "cites": [
+      [
+       "receipt-members.session.1",
+       0
+      ]
+     ]
+    }
+   },
+   "preparationDigest": "sha256:c8542d48ab943a341c06bb883e0204d331155c8f19aee9bc04b97fc39900383f"
+  }
+ ]
+}

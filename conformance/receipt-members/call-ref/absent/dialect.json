@@ -1,0 +1,43 @@
+{
+  "formatVersion": "3.0.0",
+  "id": "urn:judgmentpack:dialect:receipt-member-vectors",
+  "version": "0.1.0",
+  "case": {
+    "parameters": {
+      "ticketId": {
+        "pointer": "/ticketId",
+        "type": "string"
+      }
+    },
+    "facts": [],
+    "evidence": []
+  },
+  "sources": [
+    {
+      "name": "ticket",
+      "kind": "operation",
+      "profile": "tickets",
+      "profileDigest": "sha256:3f636868482411975a08c07df29139a3530d4912910d9c6fc096d2540ca64982",
+      "maxAge": 300,
+      "arguments": {
+        "tool": "get-ticket",
+        "arguments": {
+          "id": {
+            "$param": "ticketId"
+          }
+        }
+      },
+      "read": {
+        "copy": {
+          "facts": [
+            {
+              "target": "/ticket/status",
+              "source": "/status"
+            }
+          ],
+          "evidence": []
+        }
+      }
+    }
+  ]
+}
