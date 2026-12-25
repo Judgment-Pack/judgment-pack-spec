@@ -1720,7 +1720,7 @@ drafts". It stays `v0.6.1` on two conditions:
   instead.
 
 Spec #391 (action receipts: an approval citation, a dry run and a scope), designed in a gateway
-decision record of its own, does not fold into this release: its text follows in `v0.7.0`.
+decision record of its own, did not fold into that release: it shipped in `v0.6.2`.
 
 ## Unresolved questions
 
